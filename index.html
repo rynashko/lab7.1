@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа № 7</title>
+</head>
+<body>
+
+    <h2>Числа</h2>
+    <p><script>
+        function sumThree(a, b, c) {
+            return a + b + c;
+        }
+        document.write("1) " + sumThree(1, 2, 3));
+    </script></p>
+
+    <p><script>
+        function isNegative(num) {
+            return num < 0;
+        }
+        document.write("2) " + isNegative(-5));
+    </script></p>
+
+    <p><script>
+        function multiply(a, b) {
+            return a * b;
+        }
+        document.write("3) " + multiply(4, 6));
+    </script></p>
+
+    <p><script>
+        function isInteger(num) {
+            return Number.isInteger(num);
+        }
+        document.write("4) " + isInteger(4.2));
+    </script></p>
+
+    <p><script>
+        function percentage(total, percent) {
+            return (total * percent) / 100;
+        }
+        document.write("5) " + percentage(200, 15));
+    </script></p>
+
+    <h2>Строки</h2>
+    <p><script>
+        function lastChar(str) {
+            return str.length ? str[str.length - 1] : "";
+        }
+        document.write("1) " + lastChar("код"));
+    </script></p>
+
+    <p><script>
+        function toLower(str) {
+            return str.toLowerCase();
+        }
+        document.write("2) " + toLower("АБВ"));
+    </script></p>
+
+    <p><script>
+        function containsStr(str, subStr) {
+            return str.includes(subStr);
+        }
+        document.write("3) " + containsStr("javascript", "script"));
+    </script></p>
+
+    <p><script>
+        function repeatTwice(str) {
+            return str.repeat(2);
+        }
+        document.write("4) " + repeatTwice("ha"));
+    </script></p>
+
+    <p><script>
+        function trimSpaces(str) {
+            return str.trim();
+        }
+        document.write("5) " + trimSpaces("  hi  "));
+    </script></p>
+
+    <h2>Булевы значения</h2>
+    <p><script>
+        function andNot(a, b) {
+            return !(a && b);
+        }
+        document.write("1) " + andNot(true, true));
+    </script></p>
+
+    <p><script>
+        function isTrue(value) {
+            return value === true;
+        }
+        document.write("2) " + isTrue("true"));
+    </script></p>
+
+    <p><script>
+        function isSame(a, b) {
+            return a === b;
+        }
+        document.write("3) " + isSame(1, 1));
+    </script></p>
+
+    <p><script>
+        function xor(a, b) {
+            return Boolean(a) !== Boolean(b);
+        }
+        document.write("4) " + xor(true, false));
+    </script></p>
+
+    <p><script>
+        function toggle(value) {
+            return !value;
+        }
+        document.write("5) " + toggle(false));
+    </script></p>
+
+    <h2>Объекты</h2>
+    <p><script>
+        function hasKey(obj, key) {
+            return Object.prototype.hasOwnProperty.call(obj, key);
+        }
+        let catHas = { name: "Нюшка", age: 13 };
+        document.write("1) " + hasKey(catHas, "age"));
+    </script></p>
+
+    <p><script>
+        function getKeys(obj) {
+            return Object.keys(obj).join(", ");
+        }
+        let catKeys = { name: "Нюшка", age: 13 };
+        document.write("2) " + getKeys(catKeys));
+    </script></p>
+
+    <p><script>
+        function isEqual(obj1, obj2) {
+            const k1 = Object.keys(obj1);
+            const k2 = Object.keys(obj2);
+            if (k1.length !== k2.length) return false;
+            return k1.every((k) => Object.prototype.hasOwnProperty.call(obj2, k) && obj1[k] === obj2[k]);
+        }
+        let catEq1 = { name: "Нюшка", age: 13 };
+        let catEq2 = { age: 13, name: "Нюшка" };
+        document.write("3) " + isEqual(catEq1, catEq2));
+    </script></p>
+
+    <p><script>
+        function removeKey(obj, key) {
+            delete obj[key];
+            return obj;
+        }
+        let cat111 = { name: "Нюшка", age: 13 };
+        document.write("4) " + JSON.stringify(removeKey(cat111, "age")));
+    </script></p>
+
+    <p><script>
+        function isValueEqual(obj, key, value) {
+            return obj[key] === value;
+        }
+        let cat222 = { name: "Нюшка", age: 13 };
+        document.write("5) " + isValueEqual(cat222, "age", 13));
+    </script></p>
+
+    <h2>массивы</h2>
+    <p><script>
+        function createArray(start, end) {
+            let arr = [];
+            for (let i = start; i <= end; i++) arr.push(i);
+            return arr;
+        }
+        document.write("1) " + createArray(1, 5));
+    </script></p>
+
+    <p><script>
+        function contains(array, element) {
+            return array.includes(element);
+        }
+        document.write("2) " + contains([1, 2, 3], 2));
+    </script></p>
+
+    <p><script>
+        function getLength(array) {
+            return array.length;
+        }
+        document.write("3) " + getLength([1, 2, 3, 4]));
+    </script></p>
+
+    <p><script>
+        function addToEnd(array, element) {
+            array.push(element);
+            return array;
+        }
+        document.write("4) " + addToEnd([1, 2, 3], 4));
+    </script></p>
+
+    <p><script>
+        function getLastElement(array) {
+            return array[array.length - 1];
+        }
+        document.write("5) " + getLastElement([1, 2, 3, 4]));
+    </script></p>
+
+    <h2>forEach</h2>
+    <p><script>
+        function logElements(array) {
+            array.forEach(item => {
+                console.log(item);
+                document.write(item);
+            });
+        }
+        document.write("1) ");
+        logElements([1, 2, 3]);
+    </script></p>
+
+    <p><script>
+        function sumArray(array) {
+            let sum = 0;
+            array.forEach(num => sum += num);
+            return sum;
+        }
+        document.write("2) " + sumArray([1, 2, 3, 4]));
+    </script></p>
+
+    <p><script>
+        function toUpperCase(array) {
+            array.forEach(str => {
+                const upper = str.toUpperCase();
+                console.log(upper);
+                document.write(upper);
+            });
+        }
+        document.write("3) ");
+        toUpperCase(["яблоко", "банан"]);
+    </script></p>
+
+    <p><script>
+        function countNegatives(array) {
+            let count = 0;
+            array.forEach(num => { if (num < 0) count++; });
+            return count;
+        }
+        document.write("4) " + countNegatives([-1, 5, -3, 10]));
+    </script></p>
+
+    <p><script>
+        function logEven(array) {
+            array.forEach(num => {
+                if (num % 2 === 0) {
+                    console.log(num);
+                    document.write(num);
+                }
+            });
+        }
+        document.write("5) ");
+        logEven([1, 2, 3, 4, 5, 6]);
+    </script></p>
+
+    <h2>map</h2>
+    <p><script>
+        function squareNumbers(array) {
+            return array.map(num => num * num);
+        }
+        document.write("1) " + squareNumbers([2, 3, 4]));
+    </script></p>
+
+    <p><script>
+        function doubleElements(array) {
+            return array.map(num => num * 2);
+        }
+        document.write("2) " + doubleElements([1, 2, 3]));
+    </script></p>
+
+    <p><script>
+        function getFirstLetters(array) {
+            return array.map(str => str[0]);
+        }
+        document.write("3) " + getFirstLetters(["яблоко", "банан", "вишня"]));
+    </script></p>
+
+    <p><script>
+        function addPrefix(array, prefix) {
+            return array.map(str => prefix + str);
+        }
+        document.write("4) " + addPrefix(["дом", "сад"], " красивый "));
+    </script></p>
+
+    <p><script>
+        function numbersToStrings(array) {
+            return array.map(num => String(num));
+        }
+        document.write("5) " + numbersToStrings([1, 2, 3]));
+    </script></p>
+
+</body>
+</html>
